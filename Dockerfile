@@ -1,7 +1,21 @@
-FROM ubuntu 26.04
-RUN apt-get update && apt-get install -y\ fortune-mod\ cowsay\ netcat-openbsd\ && rm -rf /var/lib/apt/lists/*
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PATH="/usr/games:${PATH}"
+
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y \
+        cowsay \
+        fortune-mod \
+        netcat-openbsd \
+    && useradd --system --no-create-home --home-dir /app \
+        --shell /usr/sbin/nologin wisecow \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
-COPY wisecow.sh.
-RUN chmod +x wisecow.sh
+COPY --chown=wisecow:wisecow wisecow.sh ./wisecow.sh
+RUN chmod 0755 ./wisecow.sh
+
+USER wisecow
 EXPOSE 4499
-CMD ["./wisecow.sh"]
+CMD ["/app/wisecow.sh"]
