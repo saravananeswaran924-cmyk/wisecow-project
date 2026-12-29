@@ -14,7 +14,8 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY --chown=wisecow:wisecow wisecow.sh ./wisecow.sh
-RUN chmod 0755 ./wisecow.sh
+RUN chmod 0755 ./wisecow.sh \
+    && chown wisecow:wisecow ./wisecow.sh
 
 USER wisecow
 EXPOSE 4499
