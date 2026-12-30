@@ -1,0 +1,18 @@
+# TLS certificates and private keys
+*.key
+*.crt
+*.pem
+wisecow-tls/
+wisecoe-tls/
+
+# Secrets and credentials
+.env
+secrets.yaml
+secrets.yml
+
+# Temporary files
+response
+*.log
+
+# VS Code settings
+.vscode/
